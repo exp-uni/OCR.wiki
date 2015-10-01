@@ -1,6 +1,6 @@
 ## OCR-"i" Classes
 
-### RightProcessor Class
+### RightProcessor
 
 Use a 2D matrix representing a character (0 = black pixel, 1 = white pixel)  to create an "edge-detected image".  The method for creating an edge-detected image is as follows:
 - Create a return matrix of the same height and width as the original.
@@ -12,6 +12,6 @@ Use a 2D matrix representing a character (0 = black pixel, 1 = white pixel)  to 
 
 The end result is an matrix representing only the right edges of the image.  This will be used in the next step, segment extraction.
 
-### Segment Extraction
+### SegmentScan 
 
-### Profiling and Recognition
+### TestMain
