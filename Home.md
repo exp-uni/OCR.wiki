@@ -12,6 +12,6 @@ Use a 2D matrix representing a character (0 = black pixel, 1 = white pixel)  to 
 
 The end result is an matrix representing only the right edges of the image.  This will be used in the next step, segment extraction.
 
-### SegmentScan 
+### SegmentScan Test for SegmentScan
 
 ### TestMain
