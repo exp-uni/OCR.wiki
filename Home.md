@@ -1,21 +1,10 @@
-## OCR-"i" Classes
+#Introduction
 
-### RightProcessor
+Much of this project is pre-existing (contained in all parts outside of the OCR folder/package). What we are adding is an implementation of a particular Optical Character Recognition Algorithm.
 
-Use a 2D matrix representing a character (0 = black pixel, 1 = white pixel)  to create an "edge-detected image".  The method for creating an edge-detected image is as follows:
-- Create a return matrix of the same height and width as the original.
-- Process each 'pixel' in the original matrix from left to right, top to bottom.
-- If the pixel is black, check if there is a white pixel to the immediate right.
-- If there is, change the pixel in the same position of the return matrix to black.
-- If not, leave the pixel white.
-- Once the final pixel has been processed, return the new, completed matrix.
+##Objective
+We would like to make a portable version of the OCR algorithm implemented in Java, where a 2d Array representing a character is sent to our package and the character it represents is returned. The OCR package itself will only do this, leaving getting good 2d arrays as an exercise for the reader (for now). One current quirk is that 0 represents black while 1 represents white, though I think we will set the default to the opposite and give an overloaded constructor to allow the user to decide that particular feature.
 
-The end result is an matrix representing only the right edges of the image.  This will be used in the next step, segment extraction.
 
-### SegmentScan 
-
-The SegmentScan block will take in the output of the RightProcessor function. The output of segment scan will be an array of objects that identify each segment of an entire blob(letter). 
-
-The method will search through the 2d array finding each segment. A segment is identified by a path of black pixels.  The path will have different features that identify it. We will use these features to give the segment an ID.  The output of the function will be an array of these IDs.
-
-### TestMain
+##The Algorithm
+This algorithm determines characteristics of unknown glyphs by scanning their right sides and then determining aspects of the continuous segments of the result. These segments are then categorized by where they start, end, their length, width, skew, among other things. All of these characteristics are stored as booleans, meaning that this algorithm will theoretically work on characters of all sizes. The characteristics are then compared against the database of known characters, as each character has a mostly unique right outline with similar characteristics across various fonts, this algorithm will theoretically work on any font at any size.
